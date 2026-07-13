@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="Register.css">
+</head>
+<body>
+  <div class="container">
+    <div>
+      <h1>REGISTRATION FORM</h1>
+    </div>
+    <form id="registerForm">
+      <div class="inner-box">
+        <div><input id="regFirst" type="text" placeholder="First Name" required></div>
+        <br>
+        <div><input id="regLast" type="text" placeholder="Last Name" required></div>
+        <br>
+        <div><input id="regNumber" type="text" placeholder="Phone Number" required></div>
+        <br>
+        <div><input id="regEmail" type="text" placeholder="Email" required></div>
+        <br>
+        <div><input id="regPassword" type="text" placeholder="Password?" required></div>
+        <br>
+       
+      </div>
+      <button>Register</button>
+      <br><br>
+
+      <a href="Login.html">Sign up already?</a>
+      
+      <a href="Profile.html">Profile Page</a>
+    </form>
+  </div>
+
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const firstname = document.getElementById("regFirst").value;
+    const lastname = document.getElementById("regLast").value;
+    const phonenumber = document.getElementById("regNumber").value
+    const email = document.getElementById("regEmail").value;
+    const password = document.getElementById("regPassword").value;
+
+   // Save users details
+   localStorage.setItem("userFirst", firstname);
+   localStorage.setItem("userLast", lastname);
+   localStorage.setItem("userNumber", phonenumber);
+   localStorage.setItem("userEmail", email);
+   localStorage.setItem("userPassword", password);
+    
+    alert("Registration Successful!");
+    window.location.href = "login.html";
+});
+          
+  </script>
+ 
+
+
+
+
+
+</body>
+</html>
